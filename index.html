@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Light — Speak with Confidence</title>
+<link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">✨ The Light</div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="practice">Practice</button>
+    <button class="tab-btn" data-tab="library">Library</button>
+    <button class="tab-btn" data-tab="roleplay">Roleplay</button>
+    <button class="tab-btn" data-tab="progress">Progress</button>
+  </nav>
+  <div class="streak-badge" id="streakBadge">🔥 0</div>
+</header>
+
+<main id="app">
+
+  <!-- ============= PRACTICE TAB ============= -->
+  <section id="tab-practice" class="tab-panel active">
+
+    <div class="card" id="stepBook">
+      <h2>1. Pick a book</h2>
+      <select id="bookSelect"></select>
+      <p class="hint">No books yet? Add one in the <b>Library</b> tab.</p>
+    </div>
+
+    <div class="card" id="stepReading">
+      <h2>2. Read</h2>
+      <div class="timer-presets">
+        <button class="preset-btn" data-mins="10">10 min</button>
+        <button class="preset-btn" data-mins="15">15 min</button>
+        <button class="preset-btn" data-mins="20">20 min</button>
+      </div>
+      <div class="timer-display" id="timerDisplay">--:--</div>
+      <div class="timer-controls">
+        <button id="startReadingBtn" class="btn primary">Start Reading</button>
+        <button id="pauseReadingBtn" class="btn" disabled>Pause</button>
+        <button id="resumeReadingBtn" class="btn" disabled hidden>Resume</button>
+      </div>
+      <p class="hint" id="readingStatus"></p>
+    </div>
+
+    <div class="card" id="stepSpeaking" hidden>
+      <h2>3. Speak — explain what you read</h2>
+      <p class="hint">Explain what you read, what you learned, and how it relates to your life.</p>
+      <video id="camPreview" autoplay muted playsinline></video>
+      <div class="speak-controls">
+        <button id="startSpeakBtn" class="btn primary">🎙️ Start</button>
+        <button id="stopSpeakBtn" class="btn danger" disabled>⏹ Stop</button>
+      </div>
+      <div id="speakTimer" class="speak-timer">00:00</div>
+      <p class="hint" id="speakStatus"></p>
+      <div id="playbackWrap" hidden>
+        <p class="hint">Your recording (not saved — for playback only):</p>
+        <audio id="playbackAudio" controls></audio>
+        <button id="rerecordBtn" class="btn">🔁 Re-record</button>
+      </div>
+    </div>
+
+    <div class="card" id="analyzingCard" hidden>
+      <div class="spinner"></div>
+      <p>Analyzing your speaking... this takes a few seconds.</p>
+    </div>
+
+    <div id="feedbackWrap" hidden></div>
+
+  </section>
+
+  <!-- ============= LIBRARY TAB ============= -->
+  <section id="tab-library" class="tab-panel">
+    <div class="card">
+      <h2>Add a book</h2>
+      <form id="addBookForm">
+        <input type="text" id="bookTitle" placeholder="Title" required />
+        <input type="text" id="bookAuthor" placeholder="Author" />
+        <input type="text" id="bookNotes" placeholder="Notes / link (optional)" />
+        <button type="submit" class="btn primary">Add Book</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Your books</h2>
+      <ul id="bookList" class="list"></ul>
+    </div>
+  </section>
+
+  <!-- ============= ROLEPLAY TAB ============= -->
+  <section id="tab-roleplay" class="tab-panel">
+    <div class="card">
+      <h2>Situational Practice</h2>
+      <p class="hint">Pick a scenario and practice using words that fit the situation.</p>
+      <select id="scenarioSelect">
+        <option value="job_interview">Job Interview</option>
+        <option value="presentation">Presentation</option>
+        <option value="casual_conversation">Casual Conversation</option>
+        <option value="storytelling">Storytelling</option>
+      </select>
+      <button id="startRoleplayBtn" class="btn primary">Start Roleplay Session</button>
+      <p class="hint">This creates a speaking session — you'll be taken to the Practice tab to record.</p>
+    </div>
+
+    <div class="card">
+      <h2>🎯 This Week's Vocabulary Goal</h2>
+      <ul id="vocabGoalList" class="list"></ul>
+    </div>
+  </section>
+
+  <!-- ============= PROGRESS TAB ============= -->
+  <section id="tab-progress" class="tab-panel">
+    <div class="card" id="progressSummary"></div>
+    <div class="card">
+      <h2>Recent Trend</h2>
+      <div id="trendChart" class="trend-chart"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
